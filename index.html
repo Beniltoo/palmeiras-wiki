@@ -1,0 +1,272 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>História da Sociedade Esportiva Palmeiras - Wiki</title>
+		<link rel="icon" href="assets/images/logo.png" type="image/png" />
+		<style>
+			/* Estilos básicos inspirados na Wikipédia */
+			body {
+				font-family: Arial, sans-serif;
+				margin: 0;
+				padding: 0;
+				line-height: 1.6;
+				color: #202122;
+			}
+			header {
+				text-align: center;
+				padding: 20px;
+				background-color: #f8f9fa;
+				border-bottom: 1px solid #a2a9b1;
+			}
+			header img {
+				max-width: 100px;
+			}
+			header h1 {
+				font-size: 1.8em;
+				margin: 10px 0;
+			}
+			.content {
+				display: flex;
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 20px;
+			}
+			.left-menu {
+				width: 20%;
+				padding-right: 20px;
+			}
+			.left-menu nav {
+				background-color: #f8f9fa;
+				padding: 10px;
+				border: 1px solid #a2a9b1;
+			}
+			.left-menu ul {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			.left-menu ul li {
+				margin: 5px 0;
+			}
+			.left-menu ul ul {
+				padding-left: 15px;
+			}
+			.left-menu a {
+				color: #0645ad;
+				text-decoration: none;
+			}
+			.left-menu a:hover {
+				text-decoration: underline;
+			}
+			section {
+				width: 80%;
+				padding: 0 20px;
+			}
+			figure {
+				margin: 0 0 20px;
+				max-width: 300px;
+				float: right;
+			}
+			figure img {
+				max-width: 100%;
+				height: auto;
+			}
+			figure figcaption {
+				font-size: 0.9em;
+				color: #54595d;
+				text-align: center;
+			}
+			footer {
+				text-align: center;
+				padding: 10px;
+				background-color: #f8f9fa;
+				border-top: 1px solid #a2a9b1;
+				margin-top: 20px;
+				font-size: 0.8em;
+			}
+			@media (max-width: 768px) {
+				.content {
+					flex-direction: column;
+				}
+				.left-menu, section {
+					width: 100%;
+					padding: 10px;
+				}
+				figure {
+					float: none;
+					margin: 0 auto 20px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<figure>
+				<a href="index.html">
+					<img src="assets/images/logo.png" alt="Logotipo da Wiki" />
+				</a>
+			</figure>
+			<h1>História da Sociedade Esportiva Palmeiras</h1>
+		</header>
+
+		<main class="content">
+			<aside class="left-menu" aria-labelledby="toc-title">
+				<nav aria-label="Tabela de Conteúdo">
+					<h2 id="toc-title">Neste artigo</h2>
+					<ul>
+						<li><a href="#inicio">Início</a></li>
+						<li>
+							<a href="#fundacao">Fundação</a>
+							<ul>
+								<li><a href="#palestra-italia">Palestra Itália</a></li>
+							</ul>
+						</li>
+						<li><a href="#arrancada">Arrancada Heroica</a></li>
+						<li><a href="#titulos">Títulos Principais</a></li>
+					</ul>
+				</nav>
+			</aside>
+
+			<section>
+				<section id="inicio">
+					<figure>
+						<img
+							src="assets/images/palmeiras-logo.jpg"
+							alt="Escudo da Sociedade Esportiva Palmeiras"
+							aria-labelledby="palmeiras-logo"
+						/>
+						<figcaption id="palmeiras-logo">
+							Escudo da Sociedade Esportiva Palmeiras.
+						</figcaption>
+					</figure>
+
+					<p>
+						A <strong>Sociedade Esportiva Palmeiras</strong> é um clube
+						poliesportivo brasileiro, fundado em 26 de agosto de 1914 na cidade
+						de São Paulo. Conhecido como "Verdão", é um dos clubes mais
+						vitoriosos do Brasil, com 18 títulos nacionais, incluindo 12
+						Campeonatos Brasileiros, 4 Copas do Brasil e a Copa Rio de 1951,
+						reconhecida como o primeiro Mundial de Clubes.[](https://pt.wikipedia.org/wiki/Hist%25C3%25B3ria_da_Sociedade_Esportiva_Palmeiras)[](https://pt.wikipedia.org/wiki/Sociedade_Esportiva_Palmeiras)
+					</p>
+					<p>
+						Inicialmente chamado de Palestra Itália, o clube foi criado por
+						imigrantes italianos para representar a comunidade no Campeonato
+						Paulista. Em 1942, devido à Segunda Guerra Mundial, mudou seu nome
+						para Palmeiras, mantendo a inicial "P" e adotando as cores verde e
+						branco, eliminando o vermelho.[](https://www.lance.com.br/palmeiras/nome-palmeiras-origem-historia.html)
+					</p>
+				</section>
+
+				<section id="fundacao">
+					<h2>Fundação</h2>
+					<h3 id="palestra-italia">Palestra Itália</h3>
+					<p>
+						O Palestra Itália foi fundado em 26 de agosto de 1914, no bairro do
+						Brás, por imigrantes italianos, como Luigi Cervo, Luigi Marzo,
+						Ezequiel Simone e Vincenzo Ragognetti. Inspirados por times italianos
+						como Pro Vercelli e Torino, o clube visava representar a colônia
+						italiana em São Paulo. A primeira partida, em 24 de janeiro de 1915,
+						resultou em uma vitória de 2 a 0 contra o Savoia, em Votorantim.
+						[](https://pt.wikipedia.org/wiki/Hist%25C3%25B3ria_da_Sociedade_Esportiva_Palmeiras)[](https://blog.cadernointeligente.com.br/curiosidades-sobre-o-palmeiras-saiba-mais-sobre-o-verdao/)
+					</p>
+					<p>
+						Em 1920, o Palestra conquistou seu primeiro Campeonato Paulista e
+						comprou o Parque Antártica, que se tornou seu estádio. O clube
+						rapidamente se destacou, conquistando títulos paulistas em 1926 e
+						1927.[](https://futebol.fandom.com/pt-br/wiki/Sociedade_Esportiva_Palmeiras)
+					</p>
+				</section>
+
+				<section id="arrancada">
+					<h2>Arrancada Heroica</h2>
+					<p>
+						Em 1942, durante a Segunda Guerra Mundial, o governo brasileiro
+						proibiu nomes ligados aos países do Eixo, forçando o Palestra Itália
+						a mudar para Sociedade Esportiva Palmeiras. Em 20 de setembro de
+						1942, no primeiro jogo com o novo nome, o Palmeiras venceu o São
+						Paulo por 3 a 1, conquistando o Campeonato Paulista em um episódio
+						conhecido como "Arrancada Heroica". Os jogadores entraram em campo
+						com a bandeira brasileira, liderados pelo coronel Adalberto Mendes,
+						simbolizando a adaptação à nova identidade.[](https://en.wikipedia.org/wiki/History_of_SE_Palmeiras)[](https://www.lance.com.br/palmeiras/nome-palmeiras-origem-historia.html)
+					</p>
+				</section>
+
+				<section id="titulos">
+					<h2>Títulos Principais</h2>
+					<p>
+						O Palmeiras é o maior campeão nacional do Brasil, com destaque para:
+					</p>
+					<ul>
+						<li>
+							<strong>Copa Rio (1951)</strong>: Reconhecida pela FIFA como o
+							primeiro Mundial de Clubes, vencendo a Juventus da Itália.
+							[](https://pt.wikipedia.org/wiki/Hist%25C3%25B3ria_da_Sociedade_Esportiva_Palmeiras)
+						</li>
+						<li>
+							<strong>Copas Libertadores</strong>: Conquistadas em 1999, 2020 e
+							2021.[](https://pt.wikipedia.org/wiki/Sociedade_Esportiva_Palmeiras)
+						</li>
+						<li>
+							<strong>Campeonatos Brasileiros</strong>: 12 títulos, incluindo
+							1960, 1993, 1994, 2016, 2018, 2022 e 2023.[](https://pt.wikipedia.org/wiki/Sociedade_Esportiva_Palmeiras)
+						</li>
+					</ul>
+					<p>
+						O clube também é conhecido pela "Academia de Futebol" nas décadas de
+						1960 e 1970, liderada por Ademir da Guia, que rivalizava com o
+						Santos de Pelé.[](https://www.terra.com.br/esportes/futebol/historia-do-palmeiras-titulos-idolos-e-jogos-terra%2C23083f1d71ced310VgnCLD200000bbcceb0aRCRD.html)
+					</p>
+				</section>
+			</section>
+		</main>
+
+		<footer>
+			<p>
+				Conteúdo adaptado de fontes públicas. Verifique a precisão das
+				informações antes de utilizá-las.
+			</p>
+		</footer>
+	</body>
+</html>
